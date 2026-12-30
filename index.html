@@ -3,48 +3,345 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barin Tech — The Real Value Behind the Digital Age</title>
-<meta name="description" content="Barin Tech — The Real Value Behind the Digital Age. Our new website is under reconstruction.">
-<meta property="og:title" content="Barin Tech">
-<meta property="og:description" content="The Real Value Behind the Digital Age.">
-<meta property="og:image" content="https://barin.tech/assets/logo-mark.png">
-<meta name="theme-color" content="#000000">
-<link rel="icon" type="image/png" href="/assets/logo-mark.png">
-<link rel="apple-touch-icon" href="/assets/logo-mark.png">
+<title>Barin Tech — Digital tools for mining</title>
+<meta name="claude:search" content="Website for Barin Tech, a British Columbia company that builds digital tools for mining. The first screen shows an animated topographic map being surveyed: a scan line sweeps the terrain, sample points light up and the strongest anomaly is marked as a target. Below are the three focus areas, the first product Gossan Field, an about section and contact details, in deep teal, sand and rust.">
+<meta name="description" content="Barin Tech builds practical digital tools for the mining industry. Exploration · Extraction · Processing — Digitized. First product: Gossan Field, claim management for BC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://barin.tech/">
+<meta property="og:title" content="Barin Tech — Digital tools for mining">
+<meta property="og:description" content="Exploration · Extraction · Processing — Digitized. Built by geologists in British Columbia.">
+<meta property="og:image" content="https://barin.tech/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@BarinTechBC">
+<meta name="theme-color" content="#0A3F38">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#000;--text:#fff;--muted:#9a9a9a;--gold:#F2A53A;--gold-dk:#A0570B;--line:rgba(242,165,58,.22)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{background:var(--bg);color:var(--text);font-family:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-  .bg{position:fixed;inset:0;width:100%;height:100%;opacity:.28;pointer-events:none}
-  main{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:56px 16px;text-align:center}
-  .wrap{max-width:760px;width:100%}
-  .logo{width:min(220px,55vw);height:auto;display:block;margin:0 auto 48px}
-  h1{font-weight:500;font-size:clamp(30px,6.2vw,58px);line-height:1.15;letter-spacing:-.01em}
-  .status{display:inline-flex;align-items:center;gap:10px;margin-top:44px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--gold);border:1px solid rgba(242,165,58,.4);border-radius:999px;padding:8px 16px}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 1.8s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-  p.note{margin:18px auto 0;max-width:460px;color:var(--muted);font-size:16px;line-height:1.6}
-  footer{position:relative;text-align:center;font-size:13px;color:var(--muted);padding:24px 16px;border-top:1px solid #1a1a1a}
-  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+  :root{--deep:#0A3F38;--teal:#0F5C52;--mist:#E3EFEC;--rust:#B4471C;--rust-lt:#F08A5D;--sand:#F4F1EA;--ink:#1B1F1E;--muted:#56605D;--line:#D9D4C7}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--sand);color:var(--ink);font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1.12}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .eyebrow{font-size:14px;font-weight:600;color:var(--rust)}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,border-color .2s}
+  .btn-rust{background:var(--rust);color:#fff}.btn-rust:hover{background:#9c3c16}
+  .btn-ghost{border:1px solid rgba(227,239,236,.45);color:#fff}.btn-ghost:hover{border-color:#fff}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<svg class="bg" viewBox="0 0 2000 1125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDB64B"/><stop offset="1" stop-color="#A0570B"/></linearGradient></defs><g stroke="url(#g)" stroke-width="1.4" fill="none"><line x1="1240" y1="0" x2="1480" y2="1125"/><line x1="1263" y1="0" x2="1482" y2="1125"/><line x1="1286" y1="0" x2="1485" y2="1125"/><line x1="1309" y1="0" x2="1487" y2="1125"/><line x1="1332" y1="0" x2="1490" y2="1125"/><line x1="1355" y1="0" x2="1492" y2="1125"/><line x1="1378" y1="0" x2="1495" y2="1125"/><line x1="1401" y1="0" x2="1497" y2="1125"/><line x1="1424" y1="0" x2="1499" y2="1125"/><line x1="1447" y1="0" x2="1502" y2="1125"/><line x1="1470" y1="0" x2="1504" y2="1125"/><line x1="1493" y1="0" x2="1507" y2="1125"/><line x1="1516" y1="0" x2="1509" y2="1125"/><line x1="1539" y1="0" x2="1512" y2="1125"/><line x1="1562" y1="0" x2="1514" y2="1125"/><line x1="1585" y1="0" x2="1516" y2="1125"/><line x1="1608" y1="0" x2="1519" y2="1125"/><line x1="1632" y1="0" x2="1521" y2="1125"/><line x1="1655" y1="0" x2="1524" y2="1125"/><line x1="1678" y1="0" x2="1526" y2="1125"/><line x1="1701" y1="0" x2="1528" y2="1125"/><line x1="1724" y1="0" x2="1531" y2="1125"/><line x1="1747" y1="0" x2="1533" y2="1125"/><line x1="1770" y1="0" x2="1536" y2="1125"/><line x1="1793" y1="0" x2="1538" y2="1125"/><line x1="1816" y1="0" x2="1541" y2="1125"/><line x1="1839" y1="0" x2="1543" y2="1125"/><line x1="1862" y1="0" x2="1545" y2="1125"/><line x1="1885" y1="0" x2="1548" y2="1125"/><line x1="1908" y1="0" x2="1550" y2="1125"/><line x1="1931" y1="0" x2="1553" y2="1125"/><line x1="1954" y1="0" x2="1555" y2="1125"/><line x1="1977" y1="0" x2="1558" y2="1125"/><line x1="2000" y1="0" x2="1560" y2="1125"/><line x1="2000" y1="190" x2="0" y2="260"/><line x1="2000" y1="192" x2="0" y2="312"/><line x1="2000" y1="194" x2="0" y2="365"/><line x1="2000" y1="196" x2="0" y2="417"/><line x1="2000" y1="198" x2="0" y2="470"/><line x1="2000" y1="201" x2="0" y2="522"/><line x1="2000" y1="203" x2="0" y2="575"/><line x1="2000" y1="205" x2="0" y2="627"/><line x1="2000" y1="207" x2="0" y2="679"/><line x1="2000" y1="209" x2="0" y2="732"/><line x1="2000" y1="211" x2="0" y2="784"/><line x1="2000" y1="213" x2="0" y2="837"/><line x1="2000" y1="215" x2="0" y2="889"/><line x1="2000" y1="218" x2="0" y2="942"/><line x1="2000" y1="220" x2="0" y2="994"/><line x1="2000" y1="222" x2="0" y2="1046"/><line x1="2000" y1="224" x2="0" y2="1099"/><line x1="2000" y1="226" x2="27" y2="1125"/><line x1="2000" y1="228" x2="82" y2="1125"/><line x1="2000" y1="230" x2="136" y2="1125"/><line x1="2000" y1="232" x2="191" y2="1125"/><line x1="2000" y1="235" x2="245" y2="1125"/><line x1="2000" y1="237" x2="300" y2="1125"/><line x1="2000" y1="239" x2="355" y2="1125"/><line x1="2000" y1="241" x2="409" y2="1125"/><line x1="2000" y1="243" x2="464" y2="1125"/><line x1="2000" y1="245" x2="518" y2="1125"/><line x1="2000" y1="247" x2="573" y2="1125"/><line x1="2000" y1="249" x2="627" y2="1125"/><line x1="2000" y1="252" x2="682" y2="1125"/><line x1="2000" y1="254" x2="736" y2="1125"/><line x1="2000" y1="256" x2="791" y2="1125"/><line x1="2000" y1="258" x2="845" y2="1125"/><line x1="2000" y1="260" x2="900" y2="1125"/></g></svg>
-<main>
-  <div class="wrap">
-    <img class="logo" src="/assets/logo.png" alt="Barin" width="500" height="167">
-    <h1>The Real Value<br>Behind the Digital Age.</h1>
-    <div class="status"><span class="dot"></span>Website under reconstruction</div>
-    <p class="note">Our new website is on its way. Please check back soon.</p>
+
+<style>
+  header{position:absolute;top:0;left:0;right:0;z-index:5}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:20px}
+  .brand img{height:34px;width:auto}
+  .links{display:flex;gap:28px;list-style:none}
+  .links a{text-decoration:none;color:var(--mist);font-size:15px;opacity:.85}.links a:hover{opacity:1}
+  .nav-r{display:flex;align-items:center;gap:28px}
+  .nav-cta{min-height:42px;padding:0 18px;font-size:14px}
+  .menu-btn{display:none;width:46px;height:46px;align-items:center;justify-content:center;border:1px solid rgba(227,239,236,.35);border-radius:8px;background:rgba(10,63,56,.5);color:#fff;cursor:pointer}
+  .menu-btn path{transition:transform .25s,opacity .2s;transform-origin:center}
+  .menu-btn[aria-expanded=true] .l1{transform:translateY(5px) rotate(45deg)}.menu-btn[aria-expanded=true] .l2{opacity:0}.menu-btn[aria-expanded=true] .l3{transform:translateY(-5px) rotate(-45deg)}
+  .mnav{display:none;flex-direction:column;background:#082F2A;border-top:1px solid rgba(227,239,236,.12);padding:8px 20px 20px;box-shadow:0 18px 30px rgba(0,0,0,.25)}
+  .mnav a:not(.btn){display:flex;align-items:center;min-height:52px;color:#fff;text-decoration:none;font-size:17px;border-bottom:1px solid rgba(227,239,236,.1)}
+  .mnav .btn{margin-top:16px;justify-content:center}
+  .mnav.open{display:flex}
+  .hero{position:relative;min-height:720px;color:#fff;overflow:hidden;
+    background:radial-gradient(ellipse 80% 110% at 78% 10%,#17695E 0%,#0F5C52 38%,#0A3F38 100%)}
+  #terrain{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(10,63,56,.92) 0%,rgba(10,63,56,.7) 34%,rgba(10,63,56,0) 62%)}
+  .hero .wrap{position:relative;z-index:2;padding-top:168px;padding-bottom:120px}
+  .tag{font-weight:300;font-size:clamp(40px,6.4vw,76px);line-height:1.06;letter-spacing:-.02em}
+  .tag span{display:block}
+  .tag .dig{font-weight:800;color:var(--rust-lt);letter-spacing:-.035em;margin-top:6px}
+  .promise{margin-top:28px;max-width:500px;font-size:clamp(17px,2vw,19px);color:var(--mist)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .legend{position:absolute;z-index:2;right:24px;bottom:22px;display:flex;gap:18px;font-size:13px;color:var(--mist);opacity:.85}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+  @media (max-width:880px){
+    .links,.nav-cta{display:none}
+    .menu-btn{display:flex}
+    .hero{min-height:640px}
+    .hero::after{background:linear-gradient(180deg,rgba(10,63,56,.15) 0%,rgba(10,63,56,.55) 45%,rgba(10,63,56,.9) 100%)}
+    .hero .wrap{padding-top:300px;padding-bottom:70px}
+    .legend{display:none}
+  }
+</style>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Barin Tech home"><img src="assets/mark-light.svg" alt="" height="34">Barin Tech</a>
+    <div class="nav-r">
+      <ul class="links">
+        <li><a href="#build">What we build</a></li>
+        <li><a href="#gossan-field">Gossan Field</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-rust nav-cta" href="mailto:info@barin.tech?subject=Gossan%20Field%20early%20access">Request early access</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu">
+    <a href="#build">What we build</a>
+    <a href="#gossan-field">Gossan Field</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-rust" href="mailto:info@barin.tech?subject=Gossan%20Field%20early%20access">Request early access</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <canvas id="terrain" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1 class="tag" aria-label="Exploration, Extraction, Processing — Digitized.">
+        <span>Exploration</span><span>Extraction</span><span>Processing</span><span class="dig">— Digitized.</span>
+      </h1>
+      <p class="promise">Practical digital tools for the mining industry, built by geologists and prospectors who work in the field in British Columbia.</p>
+      <div class="cta">
+        <a class="btn btn-rust" href="#gossan-field">Meet Gossan Field</a>
+        <a class="btn btn-ghost" href="#build">What we build</a>
+      </div>
+    </div>
+    <div class="legend" aria-hidden="true"><span><i style="background:#E3EFEC"></i>Sample</span><span><i style="background:#F08A5D"></i>Anomaly</span><span><i style="border:1.5px solid #F08A5D;background:none"></i>Target for field testing</span></div>
+  </section>
+
+<style>
+  section.band{padding:104px 0}
+  .head{max-width:640px;margin-bottom:48px}
+  .head h2{font-size:clamp(30px,4.4vw,46px);margin-top:10px}
+  .head p{margin-top:16px;color:var(--muted)}
+  .areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .area{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 26px;display:flex;flex-direction:column}
+  .area svg{width:100%;height:120px;display:block;margin-bottom:18px;border-radius:6px;background:var(--mist)}
+  .area h3{font-size:26px;margin-bottom:10px;color:var(--teal)}
+  .area p{color:var(--muted);font-size:16px}
+  .area .note{margin-top:14px;font-size:14px;border-top:1px dashed var(--line);padding-top:14px}
+  .chip{margin-top:auto;padding-top:18px}
+  .chip span{display:inline-block;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+  .chip .live{background:var(--mist);color:var(--teal)}.chip .dev{background:#EFE6DA;color:#7A4A2A}
+  .anim .scan{animation:scan 4s ease-in-out infinite}
+  .anim .blink{animation:blink 4s ease-in-out infinite}
+  .anim .flow{stroke-dasharray:6 6;animation:flow 1.6s linear infinite}
+  .anim .fill{transform-box:fill-box;transform-origin:left;animation:fill 4s ease-in-out infinite}
+  .anim .rise{transform-box:fill-box;transform-origin:bottom;animation:rise 4s ease-in-out infinite}
+  @keyframes scan{0%{transform:translateX(0)}50%{transform:translateX(240px)}100%{transform:translateX(0)}}
+  @keyframes blink{0%,40%{opacity:.25}55%,100%{opacity:1}}
+  @keyframes flow{to{stroke-dashoffset:-24}}
+  @keyframes fill{0%{transform:scaleX(.08)}60%,100%{transform:scaleX(1)}}
+  @keyframes rise{0%{transform:scaleY(.1)}60%,100%{transform:scaleY(1)}}
+  @media (max-width:880px){.areas{grid-template-columns:minmax(0,1fr)}section.band{padding:72px 0}}
+</style>
+  <section id="build" class="band">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">What we build</div>
+        <h2>One mine life, three kinds of data.</h2>
+        <p>We build for the people who collect the samples, keep the claims in good standing and run the plant.</p>
+      </div>
+      <div class="areas">
+        <article class="area reveal anim">
+          <svg viewBox="0 0 280 120" aria-hidden="true">
+            <g fill="none" stroke="#0F5C52" stroke-opacity=".35" stroke-width="1.2">
+              <ellipse cx="150" cy="62" rx="120" ry="46"/><ellipse cx="160" cy="60" rx="86" ry="32"/><ellipse cx="170" cy="58" rx="52" ry="20"/><ellipse cx="176" cy="57" rx="22" ry="9"/>
+            </g>
+            <g fill="#0F5C52" fill-opacity=".55"><circle cx="70" cy="40" r="3"/><circle cx="110" cy="84" r="3"/><circle cx="130" cy="34" r="3"/><circle cx="222" cy="86" r="3"/><circle cx="236" cy="38" r="3"/></g>
+            <circle class="blink" cx="176" cy="57" r="4.5" fill="#B4471C"/>
+            <circle class="blink" cx="176" cy="57" r="11" fill="none" stroke="#B4471C" stroke-width="1.5"/>
+            <rect class="scan" x="16" y="8" width="2" height="104" fill="#B4471C" fill-opacity=".6"/>
+          </svg>
+          <h3>Exploration</h3>
+          <p>Field data capture, sample tracking, claim management and AI-assisted analysis of geoscience data.</p>
+          <p class="note">Target ranking uses a proprietary AI-driven methodology, now in research and development. It ranks targets for field testing.</p>
+          <div class="chip"><span class="live">Claim management: in early use</span></div>
+        </article>
+        <article class="area reveal anim">
+          <svg viewBox="0 0 280 120" aria-hidden="true">
+            <path d="M20 96 L70 66 L120 76 L170 50 L220 60 L262 44" fill="none" stroke="#0F5C52" stroke-opacity=".3" stroke-width="1.4"/>
+            <g font-family="Inter,sans-serif" font-size="11" fill="#56605D"><text x="20" y="22">Permit</text><text x="112" y="22">Work program</text><text x="214" y="22">Records</text></g>
+            <g fill="#0F5C52"><circle cx="38" cy="34" r="5"/><circle cx="146" cy="34" r="5"/><circle cx="236" cy="34" r="5"/></g>
+            <path class="flow" d="M46 34H138M154 34H228" stroke="#B4471C" stroke-width="2" fill="none"/>
+            <rect x="20" y="100" width="240" height="6" rx="3" fill="#0F5C52" fill-opacity=".15"/>
+            <rect class="fill" x="20" y="100" width="240" height="6" rx="3" fill="#0F5C52"/>
+          </svg>
+          <h3>Extraction</h3>
+          <p>Tools for small and mid-size operations: permits, work programs and site records.</p>
+          <div class="chip"><span class="dev">In development</span></div>
+        </article>
+        <article class="area reveal anim">
+          <svg viewBox="0 0 280 120" aria-hidden="true">
+            <g fill="#0F5C52" fill-opacity=".15"><rect x="22" y="20" width="34" height="80" rx="3"/><rect x="66" y="20" width="34" height="80" rx="3"/><rect x="110" y="20" width="34" height="80" rx="3"/></g>
+            <g fill="#0F5C52"><rect class="rise" x="22" y="56" width="34" height="44" rx="3"/><rect class="rise" x="66" y="40" width="34" height="60" rx="3" style="animation-delay:.3s"/><rect class="rise" x="110" y="66" width="34" height="34" rx="3" style="animation-delay:.6s"/></g>
+            <path class="flow" d="M150 60H186" stroke="#B4471C" stroke-width="2" fill="none"/>
+            <rect x="190" y="30" width="70" height="60" rx="6" fill="#fff" stroke="#0F5C52" stroke-opacity=".4"/>
+            <g font-family="Inter,sans-serif" font-size="11"><text x="200" y="54" fill="#1B1F1E">Assay</text><text x="200" y="74" fill="#B4471C" font-weight="600">QA/QC ✓</text></g>
+          </svg>
+          <h3>Processing</h3>
+          <p>Data tools for sampling, assays and metallurgical results, with clean, traceable numbers.</p>
+          <div class="chip"><span class="dev">In development</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<style>
+  .gf{background:var(--mist)}
+  .gf-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  .gf h2{font-size:clamp(32px,4.6vw,48px);color:var(--deep);margin-top:10px}
+  .gf .lead{margin-top:18px;font-size:19px}
+  .status{margin-top:22px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--teal);font-weight:600}
+  .status i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--rust);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(180,71,28,.15)}}
+  .feat{list-style:none;background:#fff;border-radius:10px;border:1px solid #CFE0DB}
+  .feat li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:20px 22px;border-top:1px solid #E5EEEB}
+  .feat li:first-child{border-top:0}
+  .feat svg{width:22px;height:22px;margin-top:3px}
+  .feat b{display:block;font-weight:600}.feat span{color:var(--muted);font-size:15px}
+  @media (max-width:880px){.gf-grid{grid-template-columns:minmax(0,1fr);gap:36px}}
+</style>
+  <section id="gossan-field" class="band gf">
+    <div class="wrap gf-grid">
+      <div class="reveal">
+        <div class="eyebrow">Our first product</div>
+        <h2>Gossan Field</h2>
+        <p class="lead">Claim management for BC prospectors and junior exploration companies. Every deadline, requirement and document in one secure place.</p>
+        <div class="status"><i></i>In early use · British Columbia first, other provinces later</div>
+        <div class="cta"><a class="btn btn-rust" href="mailto:info@barin.tech?subject=Gossan%20Field%20early%20access">Request early access</a></div>
+      </div>
+      <ul class="feat reveal">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#B4471C" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Good-to dates</b><span>See when each claim needs work or payment, before it lapses.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#B4471C" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><b>Work requirements</b><span>Track the work each claim needs to stay in good standing.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#B4471C" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><div><b>Documents</b><span>Keep claim records, maps and filings with the claim they belong to.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#B4471C" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Reporting deadlines</b><span>Know what is due, and when, across all your claims.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#B4471C" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Private by company</b><span>Each company's data is private to that company.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+<style>
+  .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+  .about-grid h2{font-size:clamp(30px,4.4vw,46px);margin-top:10px}
+  .about p+p{margin-top:18px}
+  .founder{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+  .founder b{color:var(--ink);font-weight:600}
+  .contact{background:var(--deep) url(assets/contours.svg) center/cover no-repeat;color:#fff}
+  .contact h2{font-size:clamp(30px,4.4vw,46px);margin-top:10px}
+  .contact .eyebrow{color:var(--rust-lt)}
+  .contact p{color:var(--mist);margin-top:14px;max-width:520px}
+  .chan{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  footer{background:#082F2A;color:#A9C1BB;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:22px;padding-bottom:22px}
+  @media (max-width:880px){.about-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+  <section id="about" class="band about">
+    <div class="wrap about-grid">
+      <div class="reveal"><div class="eyebrow">About</div><h2>We started in the field.</h2></div>
+      <div class="reveal">
+        <p>Barin Tech builds practical digital tools for the mining industry. We started in the field: claim deadlines in spreadsheets, field notes on paper, data spread across emails and drives.</p>
+        <p>Barin Tech fixes that with tools simple enough to use on a cold morning at an outcrop. Our first product, Gossan Field, helps BC prospectors and junior companies track claim good-to dates, work requirements, documents and reporting deadlines in one secure place.</p>
+        <p class="founder"><b>Sam Parsi, CITP® | FIBP®</b> — Founder &amp; CEO. Based in British Columbia, Canada.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band contact">
+    <div class="wrap reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Talk to us.</h2>
+      <p>Questions, early access to Gossan Field, or a problem in your own field data you want solved.</p>
+      <div class="chan">
+        <a class="btn btn-rust" href="mailto:info@barin.tech">info@barin.tech</a>
+        <a class="btn btn-ghost" href="https://x.com/BarinTechBC" rel="noopener">X · @BarinTechBC</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>&copy; <span id="y">2026</span> Barin Tech. All rights reserved.</footer>
-<script>try{document.getElementById('y').textContent=new Date().getFullYear()}catch(e){}</script>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="y">2026</span> Barin Tech · British Columbia, Canada</span>
+    <span>Exploration · Extraction · Processing — Digitized.</span>
+  </div>
+</footer>
+
+<script>
+{
+  try{document.getElementById('y').textContent=new Date().getFullYear()}catch(e){}
+
+  const menuBtn=document.getElementById('menuBtn'), mnav=document.getElementById('mnav');
+  const setMenu=open=>{mnav.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')};
+  menuBtn.addEventListener('click',()=>setMenu(!mnav.classList.contains('open')));
+  mnav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&mnav.classList.contains('open')){setMenu(false);menuBtn.focus()}});
+
+  const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+  // hero: a topographic map being surveyed
+  const cv=document.getElementById('terrain'), ctx=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,running=true,pts=[],mobile=false;
+  const hills=[{x:.72,y:.38,s:.16,a:1},{x:.9,y:.78,s:.13,a:.75},{x:.58,y:.82,s:.18,a:.55},{x:.96,y:.18,s:.11,a:.7},{x:.42,y:.22,s:.2,a:.45},{x:.82,y:.6,s:.07,a:.5}];
+  const f=(x,y,t)=>{let v=0;for(const h of hills){const dx=x-h.x-.015*Math.sin(t*.09+h.a*4),dy=y-h.y-.015*Math.cos(t*.07+h.a*6);v+=h.a*Math.exp(-(dx*dx+dy*dy)/(2*h.s*h.s))}return v+.06*Math.sin(x*11+t*.12)*Math.cos(y*8-t*.1)};
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);mobile=W<880;
+    pts=[];const x0=mobile?.05:.42,yb=mobile?.42:.92,nx=Math.max(6,Math.round(W*(1-x0)/64)),ny=Math.max(4,Math.round(H*yb/64));let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)pts.push({x:x0+(.97-x0)*(i+.5+(rnd()-.5)*.6)/nx,y:.06+(yb-.06)*(j+.5+(rnd()-.5)*.6)/ny})};
+  const levels=[];for(let l=.08;l<1.3;l+=.075)levels.push(l);
+  function contours(t){
+    const step=mobile?16:14,cols=Math.ceil(W/step)+1,rows=Math.ceil(H/step)+1,v=new Float32Array(cols*rows);
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)v[j*cols+i]=f(i*step/W,j*step/H,t);
+    levels.forEach((L,k)=>{
+      ctx.beginPath();
+      for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){
+        const a=v[j*cols+i],b=v[j*cols+i+1],c=v[(j+1)*cols+i+1],d=v[(j+1)*cols+i],x=i*step,y=j*step,p=[];
+        if((a<L)!==(b<L))p.push(x+step*(L-a)/(b-a),y);
+        if((b<L)!==(c<L))p.push(x+step,y+step*(L-b)/(c-b));
+        if((d<L)!==(c<L))p.push(x+step*(L-d)/(c-d),y+step);
+        if((a<L)!==(d<L))p.push(x,y+step*(L-a)/(d-a));
+        if(p.length>=4){ctx.moveTo(p[0],p[1]);ctx.lineTo(p[2],p[3])}
+        if(p.length===8){ctx.moveTo(p[4],p[5]);ctx.lineTo(p[6],p[7])}
+      }
+      const rust=k===6||k===12;
+      ctx.strokeStyle=rust?'rgba(240,138,93,.38)':(k%4===0?'rgba(227,239,236,.22)':'rgba(227,239,236,.11)');
+      ctx.lineWidth=rust?1.3:(k%4===0?1.2:1);ctx.stroke();
+    });
+  }
+  const P=11, scanEnd=6.5;
+  function frame(ms){
+    const t=still?40:ms/1000, ph=still?P*.8:(t%P), x0=(mobile?.05:.42)*W;
+    ctx.clearRect(0,0,W,H);
+    contours(t);
+    const sx=x0+(W-x0)*Math.min(1,ph/scanEnd), fade=ph>P-1?Math.max(0,P-ph):1;
+    const vals=pts.map(p=>f(p.x,p.y,t)), ranked=vals.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]), anom=new Set(ranked.slice(0,4).map(r=>r[1])), best=ranked[0][1];
+    if(ph<scanEnd&&!still){const g=ctx.createLinearGradient(sx-70,0,sx,0);g.addColorStop(0,'rgba(240,138,93,0)');g.addColorStop(1,'rgba(240,138,93,.16)');ctx.fillStyle=g;ctx.fillRect(sx-70,0,70,H);ctx.fillStyle='rgba(240,138,93,.75)';ctx.fillRect(sx-1,0,1.5,H)}
+    pts.forEach((p,i)=>{const px=p.x*W,py=p.y*H;if(px>sx)return;const age=Math.min(1,(sx-px)/80)*fade;
+      ctx.beginPath();
+      if(anom.has(i)){ctx.fillStyle=`rgba(240,138,93,${.95*age})`;ctx.arc(px,py,4.2,0,7)}
+      else{ctx.fillStyle=`rgba(227,239,236,${.55*age})`;ctx.arc(px,py,2.2,0,7)}
+      ctx.fill()});
+    if(ph>scanEnd||still){const k=Math.min(1,(ph-scanEnd)/.8)*fade,b=pts[best],bx=b.x*W,by=b.y*H;
+      ctx.setLineDash([4,5]);ctx.strokeStyle=`rgba(240,138,93,${.55*k})`;ctx.lineWidth=1.2;ctx.beginPath();
+      anom.forEach(i=>{if(i!==best){ctx.moveTo(pts[i].x*W,pts[i].y*H);ctx.lineTo(bx,by)}});ctx.stroke();ctx.setLineDash([]);
+      const r=16+3*Math.sin(t*3);ctx.strokeStyle=`rgba(240,138,93,${k})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(bx,by,r,0,7);
+      ctx.moveTo(bx-r-8,by);ctx.lineTo(bx-r+4,by);ctx.moveTo(bx+r-4,by);ctx.lineTo(bx+r+8,by);ctx.moveTo(bx,by-r-8);ctx.lineTo(bx,by-r+4);ctx.moveTo(bx,by+r-4);ctx.lineTo(bx,by+r+8);ctx.stroke();
+      ctx.font='500 13px Inter,sans-serif';ctx.fillStyle=`rgba(244,241,234,${k})`;const lbl='Target A · field test',lw=ctx.measureText(lbl).width;
+      ctx.fillText(lbl,bx+r+14+lw>W-8?bx-r-14-lw:bx+r+14,by-r-2)}
+    if(!still&&running)requestAnimationFrame(frame);
+  }
+  const heroObs=new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!running&&!still){running=true;requestAnimationFrame(frame)}running=on});
+  size();addEventListener('resize',()=>{size();if(still)frame(0)});
+  heroObs.observe(cv);
+  requestAnimationFrame(frame);
+}
+</script>
 </body>
 </html>
